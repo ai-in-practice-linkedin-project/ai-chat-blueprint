@@ -3,7 +3,8 @@
 ## Template 0.3.1
 
 ### Version delta
-The ZIP installation rules name the agent to use: the one delivered inside the ZIP.
+The ZIP installation rules name the agent to use, the one delivered inside the ZIP, and make a single request such
+as "Install the project from this ZIP" sufficient for a local-only installation. Commits carry no attribution lines.
 
 ### Architectural rationale
 The owner requires an installation to rely only on what the archive contains.

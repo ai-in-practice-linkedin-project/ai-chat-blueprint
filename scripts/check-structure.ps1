@@ -4,9 +4,9 @@ $root = Split-Path -Parent $PSScriptRoot
 $problems = New-Object System.Collections.Generic.List[string]
 
 $folders = 'deliverables','versions','sources','examples','drafts'
-$dirs = $folders + @('agents','docs/adr','templates','scripts','.github/workflows')
+$dirs = $folders + @('agents','.gemini','docs/adr','templates','scripts','.github/workflows')
 $agents = @('agents/github-agent.md')
-$files = @('AGENTS.md','README.md','CHANGELOG.md','SOURCES.md','TEMPLATE_VERSION','.gitignore','LICENSE',
+$files = @('AGENTS.md','CLAUDE.md','.gemini/settings.json','README.md','CHANGELOG.md','SOURCES.md','TEMPLATE_VERSION','.gitignore','LICENSE',
     '.env.example','docs/adr/0001-standard-tooling-and-offline-ci.md','templates/SPEC_TEMPLATE.md',
     'templates/VERSION_NOTES.md','scripts/check-structure.ps1','.github/workflows/ci.yml',
     '.github/PULL_REQUEST_TEMPLATE.md')
@@ -41,6 +41,8 @@ Test-Lines 'README.md' (Get-Headings '##' 'Project overview','Target LLM compati
 Test-Lines 'CHANGELOG.md' (Get-Headings '###' 'Version delta','Architectural rationale','Resolved issues')
 Test-Lines 'SOURCES.md' @((Get-Headings '##' 'Source index'), '(?m)^\| ID \| source \| location \| used in \|\s*$')
 Test-Lines 'templates/SPEC_TEMPLATE.md' (Get-Headings '##' 'Roles','Constraints','I/O contracts','Failure handling')
+Test-Lines 'CLAUDE.md' @('\A@AGENTS\.md\s*\z')
+Test-Lines '.gemini/settings.json' @('"AGENTS\.md"')
 foreach ($f in $agents) { Test-Lines $f (Get-Headings '##' 'Duties','Prohibitions','Tools') }
 
 if ($problems.Count -gt 0) {

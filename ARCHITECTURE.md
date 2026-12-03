@@ -25,5 +25,5 @@ ai-chat-blueprint/
 ## Flows
 - **Install a delivered ZIP:** follow `AGENTS.md`, read from the archive before extraction. Install beside the ZIP, verify, then move the unchanged ZIP to `release/`.
 - **New project:** preflight and one authorization, then `bootstrap.ps1`: copy, structure check, local commit and, with `-Push`, repository creation or validation, history scan, push and CI watch.
-- **Save a copy to GitHub:** branch, structure check, commit, secret scan, push, pull request, CI; merge only after the owner's yes.
-- **CI:** on push and pull request to `main`: Gitleaks history scan, then structure check.
+- **Save a copy to GitHub:** branch, checks, commit, secret scan, push, pull request, CI, squash merge when green, CI on `main`.
+- **CI:** on push and pull request to `main`: Gitleaks history scan, then structure check and, in the template, generator tests.

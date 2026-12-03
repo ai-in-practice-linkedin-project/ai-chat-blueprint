@@ -28,9 +28,9 @@ The assistant creates a sibling directory named after the project, without the r
 For a project that already has a GitHub remote, ask the AI assistant to **save a copy to GitHub** (in Polish: "Zapisz kopię na GitHub"). This is a plain-language request, not a script. The assistant follows the Git rules in `AGENTS.md`:
 
 1. Update local `main` from GitHub. If there are no changes to save, report that and stop without creating an empty branch or pull request.
-2. Create a working branch, run the structure check and commit only if all of them pass.
+2. Create a working branch, run the checks listed in `AGENTS.md` and commit only if all of them pass.
 3. Run the Gitleaks history scan, push the branch, open a pull request and wait for CI.
-4. After CI is green and the owner has explicitly approved the merge, squash-merge, delete the working branch and update local `main`.
+4. When CI is green, squash-merge, delete the working branch, update local `main` and verify CI on `main`. Say that you want to review first if the merge should wait.
 
 If any step fails, the assistant stops and reports the actual state. The command does not assign version numbers, create tags or publish releases.
 
@@ -81,13 +81,13 @@ Before committing the Blueprint itself, also run its generator-only regression t
 py -3 scripts\test_bootstrap_ci.py
 ```
 
-CI on GitHub runs the secret scan and the structure check. These regression tests run locally only.
+CI on GitHub runs the secret scan, the structure check and these regression tests.
 
 ## Directory map
 
 ```text
 agents/           github-agent, project-generator-agent
-.github/          CI (secret scan, structure check) and pull request template
+.github/          CI (secret scan, checks) and pull request template
 docs/adr/         decision records
 templates/        SPEC_TEMPLATE.md, VERSION_NOTES.md
 sources/          raw inputs, never edited
@@ -97,5 +97,6 @@ deliverables/     current approved documents
 examples/         verified outputs
 scripts/          bootstrap_project.py, test_bootstrap_ci.py, check-structure.ps1
 bootstrap.ps1     Windows entry point of the generator
+release/          archive of the installed ZIP, ignored by Git
 AGENTS.md  CHANGELOG.md  SOURCES.md  TEMPLATE_VERSION
 ```

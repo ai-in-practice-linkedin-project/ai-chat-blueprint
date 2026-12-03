@@ -1,5 +1,6 @@
 """Generator-only regression tests (standard library; no GitHub access)."""
 
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -11,9 +12,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import bootstrap_project as bp  # noqa: E402
 
 
-def run(*args: str) -> subprocess.CompletedProcess[str]:
+def run(*args: str, template: Path = ROOT) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / "bootstrap_project.py"), *args],
+        [sys.executable, str(template / "scripts" / "bootstrap_project.py"), *args],
         capture_output=True, text=True, errors="replace",
     )  # fmt: skip
 
@@ -43,8 +44,11 @@ class GeneratorTests(unittest.TestCase):
 
     def test_local_generation(self) -> None:
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+            template = Path(folder) / "template"
+            skip = shutil.ignore_patterns(".git", "release", "__pycache__")
+            shutil.copytree(ROOT, template, ignore=skip)
             target = Path(folder) / "sample-project"
-            done = run("--target", str(target))
+            done = run("--target", str(target), template=template)
             self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
             self.assertIn("RESULT: success", done.stdout)
             for name in bp.GENERATOR_ONLY:

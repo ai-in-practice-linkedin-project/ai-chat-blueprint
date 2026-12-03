@@ -5,7 +5,10 @@
 ### Version delta
 Removed every dependency on a particular model or vendor: the rules file is now `AGENTS.md`, agent definitions
 moved to `agents/` without vendor tool names, provider-specific keys and ignore rules were removed, and
-`docs/adr/0002-model-independence.md` records the decision.
+`docs/adr/0002-model-independence.md` records the decision. Gaps found by a test installation were closed: one
+list of checks, also run in CI; Python declared for installation; local-only projects can be developed; the ZIP
+steps fix the commit message and layout verification; a save-a-copy request includes the merge after green CI;
+the generation test no longer depends on the Git state of the template.
 
 ### Architectural rationale
 The owner requires the blueprint to be independent of the model.

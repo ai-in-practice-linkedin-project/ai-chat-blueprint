@@ -53,8 +53,8 @@ Gitleaks CLI history scan before any push. The scanner requires no license key.
 
 ## Save a copy to GitHub
 
-Ask the AI assistant to **save a copy to GitHub**. It follows `AGENTS.md`; merging needs your
-explicit yes. The project needs a GitHub remote first.
+Ask the AI assistant to **save a copy to GitHub**. It follows `AGENTS.md` and merges into `main` when
+CI is green, unless you ask to review first. The project needs a GitHub remote first.
 
 ## Development
 
@@ -68,7 +68,7 @@ See `AGENTS.md` for the rules AI assistants follow in this repository.
 
 ```text
 agents/           github-agent
-.github/          CI (secret scan, structure check) and pull request template
+.github/          CI (secret scan, checks) and pull request template
 docs/adr/         decision records
 templates/        SPEC_TEMPLATE.md, VERSION_NOTES.md
 sources/          raw inputs, never edited

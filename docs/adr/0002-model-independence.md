@@ -1,6 +1,6 @@
 # ADR-0002: Independence from models and vendors
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by ADR-0003 (tool pointer files)
 
 ## Context
 The owner requires projects made from this blueprint to work with any AI model.

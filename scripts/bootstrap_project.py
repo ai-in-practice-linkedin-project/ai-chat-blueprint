@@ -42,6 +42,11 @@ models in each `VERSION_NOTES.md` and summarize them here.
 3. After your approval, freeze the version in `versions/`, update `CHANGELOG.md` and copy the
    documents to `deliverables/`.
 
+## Supported assistants
+
+The rules are in `AGENTS.md`. Codex reads it directly; `CLAUDE.md` imports it for Claude Code and
+`.gemini/settings.json` points Gemini CLI to it. With any other assistant, ask it to read `AGENTS.md` first.
+
 ## Install a delivered ZIP
 
 Ask an AI assistant with local filesystem and terminal access to follow the ZIP installation
@@ -69,6 +74,7 @@ See `AGENTS.md` for the rules AI assistants follow in this repository.
 
 ```text
 agents/           github-agent
+.gemini/          points Gemini CLI to AGENTS.md
 .github/          CI (secret scan, checks) and pull request template
 docs/adr/         decision records
 templates/        SPEC_TEMPLATE.md, VERSION_NOTES.md
@@ -78,7 +84,7 @@ versions/         frozen vX.Y snapshots with notes
 deliverables/     current approved documents
 examples/         verified outputs
 scripts/          check-structure.ps1
-AGENTS.md  README.md  CHANGELOG.md  SOURCES.md  LICENSE  TEMPLATE_VERSION
+AGENTS.md  CLAUDE.md  README.md  CHANGELOG.md  SOURCES.md  LICENSE  TEMPLATE_VERSION
 ```
 """
 
@@ -110,6 +116,7 @@ CONTENT_FOLDERS = ("sources", "drafts", "versions", "deliverables", "examples")
 # Top-level entries of the template. A template without .git (an unpacked zip) copies only these,
 # so stray files in its folder (a log, Thumbs.db, notes) never reach a generated project.
 TEMPLATE_ENTRIES = {
+    ".gemini", "CLAUDE.md",
     "agents", ".env.example", ".gitignore", ".github", "ARCHITECTURE.md", "CHANGELOG.md",
     "AGENTS.md", "LICENSE", "README.md", "SOURCES.md", "TEMPLATE_VERSION", "bootstrap.ps1",
     "docs", "scripts", "templates", *CONTENT_FOLDERS,
@@ -117,6 +124,7 @@ TEMPLATE_ENTRIES = {
 
 # Files a usable template must contain; a template missing one of them is refused up front.
 REQUIRED_TEMPLATE_FILES = (
+    "CLAUDE.md", ".gemini/settings.json",
     ".gitignore", "AGENTS.md", "README.md", "TEMPLATE_VERSION", "LICENSE",
     "agents/github-agent.md", ".github/workflows/ci.yml", "scripts/check-structure.ps1",
     "templates/SPEC_TEMPLATE.md", *(f"{name}/README.md" for name in CONTENT_FOLDERS),

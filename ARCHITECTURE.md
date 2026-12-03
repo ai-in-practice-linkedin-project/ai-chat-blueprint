@@ -11,6 +11,7 @@
 ```text
 ai-chat-blueprint/
 |-- agents/                github-agent.md, project-generator-agent.md (template only)
+|-- .gemini/               settings.json: points Gemini CLI to AGENTS.md
 |-- .github/               workflows/ci.yml, PULL_REQUEST_TEMPLATE.md
 |-- docs/adr/              decision records
 |-- templates/             SPEC_TEMPLATE.md, VERSION_NOTES.md
@@ -19,7 +20,7 @@ ai-chat-blueprint/
 |-- release/               local ZIP archive storage, created after successful ZIP installation; ignored by Git
 |-- bootstrap.ps1          generator entry point (template only)
 |-- ARCHITECTURE.md        this file (template only)
-|-- AGENTS.md  README.md  CHANGELOG.md  SOURCES.md  LICENSE  TEMPLATE_VERSION  .env.example  .gitignore
+|-- AGENTS.md  CLAUDE.md  README.md  CHANGELOG.md  SOURCES.md  LICENSE  TEMPLATE_VERSION  .env.example  .gitignore
 ```
 
 ## Flows

@@ -17,6 +17,11 @@ models actually tested in each `VERSION_NOTES.md`.
 Create a project with the Quickstart below. In it, add inputs to `sources/`, index them in `SOURCES.md`, draft in
 `drafts/`, and after your approval freeze the version in `versions/` and copy it to `deliverables/`.
 
+## Supported assistants
+
+The rules are in `AGENTS.md`. Codex reads it directly; `CLAUDE.md` imports it for Claude Code and
+`.gemini/settings.json` points Gemini CLI to it. With any other assistant, ask it to read `AGENTS.md` first.
+
 ## Install a delivered ZIP
 
 Place the ZIP in your local projects directory (for example `C:\projects\ai-in-practice\`). Saying "Install the project from this ZIP" is enough. Ask an AI assistant with access to that filesystem and a terminal to install the ZIP according to the **Install a delivered project from a ZIP** section of `AGENTS.md`, which it must read directly from the archive before extraction. It acts as the agent delivered inside the ZIP, as that section states. No separate installer is required. This installs the delivered project itself; use the Quickstart below only to generate a different project.
@@ -87,6 +92,7 @@ CI on GitHub runs the secret scan, the structure check and these regression test
 
 ```text
 agents/           github-agent, project-generator-agent
+.gemini/          points Gemini CLI to AGENTS.md
 .github/          CI (secret scan, checks) and pull request template
 docs/adr/         decision records
 templates/        SPEC_TEMPLATE.md, VERSION_NOTES.md
@@ -98,5 +104,5 @@ examples/         verified outputs
 scripts/          bootstrap_project.py, test_bootstrap_ci.py, check-structure.ps1
 bootstrap.ps1     Windows entry point of the generator
 release/          archive of the installed ZIP, ignored by Git
-AGENTS.md  CHANGELOG.md  SOURCES.md  TEMPLATE_VERSION
+AGENTS.md  CLAUDE.md  CHANGELOG.md  SOURCES.md  TEMPLATE_VERSION
 ```

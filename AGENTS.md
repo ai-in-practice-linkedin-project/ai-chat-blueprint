@@ -3,6 +3,8 @@
 These rules apply to every AI assistant, whatever its model or vendor. An assistant that does not load this
 file automatically must read it before doing any work here.
 
+`CLAUDE.md` and `.gemini/settings.json` only point those tools to this file. Keep all rules here, never in them.
+
 This project's product is text: system instructions, multi-agent specifications, manuals, frameworks and prompt
 chains.
 

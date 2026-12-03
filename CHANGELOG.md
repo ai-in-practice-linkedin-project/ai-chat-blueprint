@@ -1,5 +1,17 @@
 # Changelog
 
+## Template 0.4.0
+
+### Version delta
+Added `CLAUDE.md` (imports `AGENTS.md`) and `.gemini/settings.json` (names `AGENTS.md`), checked by the
+structure check and copied into generated projects.
+
+### Architectural rationale
+The owner wants Claude, GPT and Gemini based tools to run the project.
+
+### Resolved issues
+Some tools or tool versions did not load the rules by themselves.
+
 ## Template 0.3.1
 
 ### Version delta

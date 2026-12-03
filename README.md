@@ -79,6 +79,8 @@ Before committing the Blueprint itself, also run its generator-only regression t
 py -3 scripts\test_bootstrap_ci.py
 ```
 
+CI on GitHub runs the secret scan and the structure check. These regression tests run locally only.
+
 ## Directory map
 
 ```text

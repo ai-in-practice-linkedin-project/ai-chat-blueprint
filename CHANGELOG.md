@@ -1,5 +1,21 @@
 # Changelog
 
+## Template 0.3.0
+
+### Version delta
+Removed every dependency on a particular model or vendor: the rules file is now `AGENTS.md`, agent definitions
+moved to `agents/` without vendor tool names, provider-specific keys and ignore rules were removed, and
+`docs/adr/0002-model-independence.md` records the decision. Gaps found by a test installation were closed: one
+list of checks, also run in CI; Python declared for installation; local-only projects can be developed; the ZIP
+steps fix the commit message and layout verification; a save-a-copy request includes the merge after green CI;
+the generation test no longer depends on the Git state of the template.
+
+### Architectural rationale
+The owner requires the blueprint to be independent of the model.
+
+### Resolved issues
+None.
+
 ## Template 0.2.0
 
 ### Version delta
@@ -51,7 +67,7 @@ From the Logic Agent's replies on the design step:
 - Removed a rule the owner had not confirmed; completed the review flow; made the reset of `sources/` consistent.
 - Added role duties and limits, loop rules, required file contents, working-draft location, approval and numbering
   rules, a requirements file, generator and GitHub agent safeguards, and a defined structure check.
-- Added the force-push and push-to-main bans to `CLAUDE.md` and a defined `## Source index` section.
+- Added the force-push and push-to-main bans to the rules file and a defined `## Source index` section.
 
 From the Logic Agent's replies on the file step:
 - Round 1: Audit payload includes the actions under review; the `WAITING` rule limited to the Logic and Audit

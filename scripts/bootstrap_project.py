@@ -31,7 +31,9 @@ Created from AI Chat Blueprint @VERSION@.
 
 ## Target LLM compatibility
 
-Not yet tested. Record tested models in each `VERSION_NOTES.md` and summarize them here.
+This project depends on no particular model or vendor. If your AI assistant does not load
+`AGENTS.md` automatically, ask it to read that file first. No model is tested yet: record tested
+models in each `VERSION_NOTES.md` and summarize them here.
 
 ## Usage guide
 
@@ -43,16 +45,16 @@ Not yet tested. Record tested models in each `VERSION_NOTES.md` and summarize th
 ## Install a delivered ZIP
 
 Ask an AI assistant with local filesystem and terminal access to follow the ZIP installation
-section of `CLAUDE.md` directly from the archive, before extraction. The project is installed
+section of `AGENTS.md` directly from the archive, before extraction. The project is installed
 beside the ZIP; after successful verification the original ZIP is moved to the local `release/`
 directory. Each project has its own Git repository. The mandatory Environment and GitHub
-preflight in `CLAUDE.md` covers missing tools, authentication and the mandatory
+preflight in `AGENTS.md` covers missing tools, authentication and the mandatory
 Gitleaks CLI history scan before any push. The scanner requires no license key.
 
 ## Save a copy to GitHub
 
-Ask the AI assistant to **save a copy to GitHub**. It follows `CLAUDE.md`; merging needs your
-explicit yes. The project needs a GitHub remote first.
+Ask the AI assistant to **save a copy to GitHub**. It follows `AGENTS.md` and merges into `main` when
+CI is green, unless you ask to review first. The project needs a GitHub remote first.
 
 ## Development
 
@@ -60,13 +62,13 @@ explicit yes. The project needs a GitHub remote first.
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-structure.ps1
 ```
 
-See `CLAUDE.md` for the rules AI assistants follow in this repository.
+See `AGENTS.md` for the rules AI assistants follow in this repository.
 
 ## Directory map
 
 ```text
-.claude/agents/   github-agent
-.github/          CI (secret scan, structure check) and pull request template
+agents/           github-agent
+.github/          CI (secret scan, checks) and pull request template
 docs/adr/         decision records
 templates/        SPEC_TEMPLATE.md, VERSION_NOTES.md
 sources/          raw inputs, never edited
@@ -75,7 +77,7 @@ versions/         frozen vX.Y snapshots with notes
 deliverables/     current approved documents
 examples/         verified outputs
 scripts/          check-structure.ps1
-README.md  CHANGELOG.md  SOURCES.md  CLAUDE.md  LICENSE  TEMPLATE_VERSION
+AGENTS.md  README.md  CHANGELOG.md  SOURCES.md  LICENSE  TEMPLATE_VERSION
 ```
 """
 
@@ -107,15 +109,15 @@ CONTENT_FOLDERS = ("sources", "drafts", "versions", "deliverables", "examples")
 # Top-level entries of the template. A template without .git (an unpacked zip) copies only these,
 # so stray files in its folder (a log, Thumbs.db, notes) never reach a generated project.
 TEMPLATE_ENTRIES = {
-    ".claude", ".env.example", ".gitignore", ".github", "ARCHITECTURE.md", "CHANGELOG.md",
-    "CLAUDE.md", "LICENSE", "README.md", "SOURCES.md", "TEMPLATE_VERSION", "bootstrap.ps1",
+    "agents", ".env.example", ".gitignore", ".github", "ARCHITECTURE.md", "CHANGELOG.md",
+    "AGENTS.md", "LICENSE", "README.md", "SOURCES.md", "TEMPLATE_VERSION", "bootstrap.ps1",
     "docs", "scripts", "templates", *CONTENT_FOLDERS,
 }  # fmt: skip
 
 # Files a usable template must contain; a template missing one of them is refused up front.
 REQUIRED_TEMPLATE_FILES = (
-    ".gitignore", "CLAUDE.md", "README.md", "TEMPLATE_VERSION", "LICENSE",
-    ".claude/agents/github-agent.md", ".github/workflows/ci.yml", "scripts/check-structure.ps1",
+    ".gitignore", "AGENTS.md", "README.md", "TEMPLATE_VERSION", "LICENSE",
+    "agents/github-agent.md", ".github/workflows/ci.yml", "scripts/check-structure.ps1",
     "templates/SPEC_TEMPLATE.md", *(f"{name}/README.md" for name in CONTENT_FOLDERS),
 )  # fmt: skip
 
@@ -125,7 +127,7 @@ GENERATOR_ONLY = {
     "scripts/bootstrap_project.py",
     "scripts/test_bootstrap_ci.py",
     "ARCHITECTURE.md",
-    ".claude/agents/project-generator-agent.md",
+    "agents/project-generator-agent.md",
 }
 SKIP_DIRS = {".git", "__pycache__", ".vscode", ".idea"}
 RESERVED_WINDOWS_NAMES = {
@@ -328,7 +330,7 @@ def copy_blueprint(
         if rel.as_posix() in stubs:
             text = stubs[rel.as_posix()].replace("@VERSION@", version)
             text = text.replace("@SLUG@", project_slug).replace("@DESC@", description)
-        elif rel.as_posix() == "CLAUDE.md":
+        elif rel.as_posix() == "AGENTS.md":
             text = "".join(
                 row for row in text.splitlines(keepends=True) if "bootstrap.ps1" not in row
             )
@@ -555,7 +557,7 @@ def init_git_and_push(
     if not push:
         print(
             "[OK] Local Git repository initialized. To publish it later, follow the "
-            "Environment and GitHub preflight in CLAUDE.md (do not re-run the generator)."
+            "Environment and GitHub preflight in AGENTS.md (do not re-run the generator)."
         )
         return None
 
@@ -787,7 +789,7 @@ def main() -> int:
             else:
                 how = (
                     "Check whether the authorized remote was created and whether any refs exist. "
-                    "Follow the initial publication procedure in CLAUDE.md, including the "
+                    "Follow the initial publication procedure in AGENTS.md, including the "
                     "Gitleaks history scan, before attempting any push. Do not recreate or "
                     "overwrite an existing remote."
                 )

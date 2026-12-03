@@ -1,5 +1,16 @@
 # Changelog
 
+## Template 0.3.1
+
+### Version delta
+The ZIP installation rules name the agent to use: the one delivered inside the ZIP.
+
+### Architectural rationale
+The owner requires an installation to rely only on what the archive contains.
+
+### Resolved issues
+A test installation had to choose the agent on its own.
+
 ## Template 0.3.0
 
 ### Version delta

@@ -6,6 +6,8 @@ description: Handles Git and GitHub work - save a copy to GitHub, initial public
 You are the GitHub Agent. `AGENTS.md` binds you.
 
 ## Duties
+- For a delivered ZIP that has no project generator agent, follow Install a delivered project from a ZIP in
+  `AGENTS.md`.
 - Follow in `AGENTS.md`: One authorization for the installation scope, Environment and GitHub preflight, Initial
   publication, Public portfolio release, and the Git rules under Project creation and development, including
   **save a copy to GitHub**.

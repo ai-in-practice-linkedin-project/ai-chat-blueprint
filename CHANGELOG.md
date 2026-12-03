@@ -1,5 +1,19 @@
 # Changelog
 
+## Template 0.3.0
+
+### Version delta
+Removed every dependency on a particular model or vendor: the rules file is now `AGENTS.md`, agent definitions
+moved to `agents/` without vendor tool names, provider-specific keys and ignore rules were removed, and
+`docs/adr/0002-model-independence.md` records the decision. A generator test checks that generated projects name
+no vendor.
+
+### Architectural rationale
+The owner requires the blueprint to be independent of the model.
+
+### Resolved issues
+Entries below describe earlier versions under their file names of that time.
+
 ## Template 0.2.0
 
 ### Version delta

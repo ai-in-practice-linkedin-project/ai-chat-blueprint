@@ -1,5 +1,8 @@
 # Working rules for AI assistants
 
+These rules apply to every AI assistant, whatever its model or vendor. An assistant that does not load this
+file automatically must read it before doing any work here.
+
 This project's product is text: system instructions, multi-agent specifications, manuals, frameworks and prompt
 chains.
 
@@ -26,8 +29,8 @@ chains.
 
 ## Agents
 
-- `.claude/agents/github-agent.md`: Git and GitHub work under the rules below.
-- `.claude/agents/project-generator-agent.md`: new projects, run through `bootstrap.ps1` (template only).
+- `agents/github-agent.md`: Git and GitHub work under the rules below.
+- `agents/project-generator-agent.md`: new projects, run through `bootstrap.ps1` (template only).
 
 ## Install a delivered project from a ZIP (AI-assisted)
 

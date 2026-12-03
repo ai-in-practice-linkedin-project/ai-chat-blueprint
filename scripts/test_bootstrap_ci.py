@@ -1,5 +1,6 @@
 """Generator-only regression tests (standard library; no GitHub access)."""
 
+import re
 import subprocess
 import sys
 import tempfile
@@ -49,7 +50,18 @@ class GeneratorTests(unittest.TestCase):
             self.assertIn("RESULT: success", done.stdout)
             for name in bp.GENERATOR_ONLY:
                 self.assertFalse((target / name).exists(), name)
-            self.assertNotIn("bootstrap.ps1", (target / "CLAUDE.md").read_text(encoding="utf-8"))
+            self.assertNotIn("bootstrap.ps1", (target / "AGENTS.md").read_text(encoding="utf-8"))
+            self.assertTrue((target / "agents" / "github-agent.md").is_file())
+            self.assert_vendor_neutral(target)
+
+    def assert_vendor_neutral(self, folder: Path) -> None:
+        vendors = re.compile("claude|anthropic|openai|chatgpt|gemini|copilot", re.IGNORECASE)
+        for path in folder.rglob("*"):
+            rel = path.relative_to(folder)
+            if ".git" in rel.parts or not path.is_file():
+                continue
+            self.assertIsNone(vendors.search(rel.as_posix()), rel)
+            self.assertIsNone(vendors.search(path.read_text(encoding="utf-8")), rel)
 
 
 if __name__ == "__main__":

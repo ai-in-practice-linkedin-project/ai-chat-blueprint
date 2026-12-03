@@ -4,15 +4,15 @@ $root = Split-Path -Parent $PSScriptRoot
 $problems = New-Object System.Collections.Generic.List[string]
 
 $folders = 'deliverables','versions','sources','examples','drafts'
-$dirs = $folders + @('.claude/agents','docs/adr','templates','scripts','.github/workflows')
-$agents = @('.claude/agents/github-agent.md')
-$files = @('CLAUDE.md','README.md','CHANGELOG.md','SOURCES.md','TEMPLATE_VERSION','.gitignore','LICENSE',
+$dirs = $folders + @('agents','docs/adr','templates','scripts','.github/workflows')
+$agents = @('agents/github-agent.md')
+$files = @('AGENTS.md','README.md','CHANGELOG.md','SOURCES.md','TEMPLATE_VERSION','.gitignore','LICENSE',
     '.env.example','docs/adr/0001-standard-tooling-and-offline-ci.md','templates/SPEC_TEMPLATE.md',
     'templates/VERSION_NOTES.md','scripts/check-structure.ps1','.github/workflows/ci.yml',
     '.github/PULL_REQUEST_TEMPLATE.md')
 # The template itself also carries the generator.
 if (Test-Path -LiteralPath (Join-Path $root 'bootstrap.ps1')) {
-    $agents += '.claude/agents/project-generator-agent.md'
+    $agents += 'agents/project-generator-agent.md'
     $files += 'ARCHITECTURE.md','scripts/bootstrap_project.py','scripts/test_bootstrap_ci.py'
 }
 $files += $agents

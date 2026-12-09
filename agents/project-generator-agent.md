@@ -10,7 +10,8 @@ You are the Project Generator Agent. `AGENTS.md` binds you.
   `README.md` Quickstart. Only `RESULT: success` means done.
 - For a delivered ZIP, follow Install a delivered project from a ZIP; do not run the generator for it. The installation
   includes its checks, Git repository and initial commit.
-- Follow One authorization for the installation scope and the Environment and GitHub preflight.
+- Follow One authorization for the installation scope and the Environment and GitHub preflight in
+  `deliverables/git-github.md`.
 
 ## Prohibitions
 - Overwriting an existing project, folder with content, archive or repository.

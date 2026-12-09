@@ -20,7 +20,7 @@ ai-chat-blueprint/
 |-- release/               local ZIP archive storage, created after successful ZIP installation; ignored by Git
 |-- bootstrap.ps1          generator entry point (template only)
 |-- ARCHITECTURE.md        this file (template only)
-|-- AGENTS.md  CLAUDE.md  README.md  CHANGELOG.md  SOURCES.md  LICENSE  TEMPLATE_VERSION  .env.example  .gitignore
+|-- AGENTS.md  orchestrator.lock  CLAUDE.md  README.md  CHANGELOG.md  SOURCES.md  LICENSE  TEMPLATE_VERSION  .env.example  .gitignore
 ```
 
 ## Flows

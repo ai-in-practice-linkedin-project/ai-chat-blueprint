@@ -113,13 +113,16 @@ Every source fed to the LLM, whether it is a file in `sources/` or an external r
 # Folders whose content belongs to one project: only their README.md is copied.
 CONTENT_FOLDERS = ("sources", "drafts", "versions", "deliverables", "examples")
 
+# Files inside content folders that every generated project receives (shared, pinned by orchestrator.lock).
+SHARED_CONTENT_FILES = {"deliverables/git-github.md"}
+
 # Top-level entries of the template. A template without .git (an unpacked zip) copies only these,
 # so stray files in its folder (a log, Thumbs.db, notes) never reach a generated project.
 TEMPLATE_ENTRIES = {
     ".gemini", "CLAUDE.md",
     "agents", ".env.example", ".gitignore", ".github", "ARCHITECTURE.md", "CHANGELOG.md",
     "AGENTS.md", "LICENSE", "README.md", "SOURCES.md", "TEMPLATE_VERSION", "bootstrap.ps1",
-    "docs", "scripts", "templates", *CONTENT_FOLDERS,
+    "docs", "scripts", "templates", "orchestrator.lock", *CONTENT_FOLDERS,
 }  # fmt: skip
 
 # Files a usable template must contain; a template missing one of them is refused up front.
@@ -127,6 +130,7 @@ REQUIRED_TEMPLATE_FILES = (
     "CLAUDE.md", ".gemini/settings.json",
     ".gitignore", "AGENTS.md", "README.md", "TEMPLATE_VERSION", "LICENSE",
     "agents/github-agent.md", ".github/workflows/ci.yml", "scripts/check-structure.ps1",
+    "deliverables/git-github.md", "orchestrator.lock", "scripts/sync-orchestrator.ps1",
     "templates/SPEC_TEMPLATE.md", *(f"{name}/README.md" for name in CONTENT_FOLDERS),
 )  # fmt: skip
 
@@ -324,7 +328,11 @@ def copy_blueprint(
             continue
         if rel.as_posix() in GENERATOR_ONLY or src_path.is_dir():
             continue
-        if rel.parts[0] in CONTENT_FOLDERS and rel.as_posix() != f"{rel.parts[0]}/README.md":
+        if (
+            rel.parts[0] in CONTENT_FOLDERS
+            and rel.as_posix() != f"{rel.parts[0]}/README.md"
+            and rel.as_posix() not in SHARED_CONTENT_FILES
+        ):
             continue
 
         dst_path = target_dir / rel

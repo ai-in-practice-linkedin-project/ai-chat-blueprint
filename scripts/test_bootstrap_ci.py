@@ -55,6 +55,9 @@ class GeneratorTests(unittest.TestCase):
                 self.assertFalse((target / name).exists(), name)
             self.assertNotIn("bootstrap.ps1", (target / "AGENTS.md").read_text(encoding="utf-8"))
             self.assertTrue((target / "agents" / "github-agent.md").is_file())
+            self.assertTrue((target / "deliverables" / "git-github.md").is_file())
+            self.assertTrue((target / "orchestrator.lock").is_file())
+            self.assertTrue((target / "scripts" / "sync-orchestrator.ps1").is_file())
             self.assertEqual((target / "CLAUDE.md").read_text(encoding="utf-8").strip(), "@AGENTS.md")
             self.assertTrue((target / ".gemini" / "settings.json").is_file())
 
